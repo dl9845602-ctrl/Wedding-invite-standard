@@ -28,11 +28,7 @@ const PHOTOS = {
   ],
 };
 
-// KPay Name (လိုအပ်သလို ပြောင်းလဲရေးသားနိုင်ပါသည်)
-const KPAY_INFO = {
-  label: 'KBZPay Name',
-  accountName: 'Nyein Pyae Wa & Thiri Gaday Naing',
-};
+const KPAY_DISPLAY_NAME = 'Nyein Pyae Wa (****5316)';
 
 const GoldDivider = () => (
   <div className="flex items-center justify-center gap-3 my-4 mx-auto w-3/4 max-w-[340px]">
@@ -542,7 +538,7 @@ export default function App() {
             </div>
           </section>
 
-          {/* PAGE 7: VENUE LOCATION GOOGLE MAP + SENT YOUR LOVE TO THE COUPLE */}
+          {/* PAGE 7: VENUE LOCATION GOOGLE MAP */}
           <section className="bg-[#fffdf9] px-5 py-16 text-center">
             <div className="max-w-[900px] mx-auto">
               <div className="font-cinzel text-xs sm:text-sm tracking-[4px] text-[#8e680e] font-semibold uppercase">
@@ -574,38 +570,10 @@ export default function App() {
                   <ExternalLink className="w-4 h-4" />
                 </a>
               </div>
-
-              {/* SENT YOUR LOVE TO THE COUPLE (KPAY QR CODE & NAME) */}
-              <div className="w-full max-w-[460px] mx-auto mt-14 bg-white border-[1.5px] border-[#c59b27]/50 rounded-2xl px-6 py-9 shadow-[0_10px_26px_rgba(156,118,21,0.1)]">
-                <div className="font-cinzel text-lg sm:text-2xl font-bold tracking-[3px] text-[#8e680e] uppercase">
-                  SENT YOUR LOVE TO THE COUPLE
-                </div>
-                <GoldDivider />
-
-                <div
-                  onClick={() => setSelectedPhoto(PHOTOS.kpayQr)}
-                  className="w-[210px] sm:w-[235px] mx-auto my-4 p-2.5 bg-[#fffdf9] border border-[#c59b27]/45 rounded-xl shadow-sm cursor-pointer hover:scale-[1.02] transition-transform"
-                >
-                  <img
-                    src={PHOTOS.kpayQr}
-                    alt="KBZPay QR Code"
-                    className="w-full h-auto object-contain rounded-lg block"
-                  />
-                </div>
-
-                <div className="mt-3">
-                  <div className="font-cinzel text-xs tracking-[2.5px] text-[#8e680e] font-semibold uppercase">
-                    {KPAY_INFO.label}
-                  </div>
-                  <div className="font-cinzel text-base sm:text-lg font-bold text-[#2e261f] mt-1">
-                    {KPAY_INFO.accountName}
-                  </div>
-                </div>
-              </div>
             </div>
           </section>
 
-          {/* PAGE 8: OUR MEMORIES (8 PRE-WEDDING PHOTOS) */}
+          {/* PAGE 8: OUR MEMORIES (8 PRE-WEDDING PHOTOS) + SENT YOUR LOVE TO THE COUPLE AT BOTTOM */}
           <section className="bg-[#fbf5e8] px-4 sm:px-7 pt-14 pb-20 border-t border-[#f3e4bc] text-center">
             <div className="max-w-[900px] mx-auto">
               <h2 className="font-cinzel text-2xl sm:text-4xl font-bold tracking-[3px] text-[#8e680e]">
@@ -627,6 +595,29 @@ export default function App() {
                     />
                   </div>
                 ))}
+              </div>
+
+              {/* SENT YOUR LOVE TO THE COUPLE (AT THE VERY BOTTOM BELOW PHOTOS) */}
+              <div className="w-full max-w-[460px] mx-auto mt-14 bg-white border-[1.5px] border-[#c59b27]/50 rounded-2xl px-6 py-9 shadow-[0_10px_26px_rgba(156,118,21,0.1)]">
+                <div className="font-cinzel text-lg sm:text-2xl font-bold tracking-[3px] text-[#8e680e] uppercase">
+                  SENT YOUR LOVE TO THE COUPLE
+                </div>
+                <GoldDivider />
+
+                <div
+                  onClick={() => setSelectedPhoto(PHOTOS.kpayQr)}
+                  className="w-[210px] sm:w-[235px] mx-auto my-4 p-2.5 bg-[#fffdf9] border border-[#c59b27]/45 rounded-xl shadow-sm cursor-pointer hover:scale-[1.02] transition-transform"
+                >
+                  <img
+                    src={PHOTOS.kpayQr}
+                    alt="KBZPay QR Code"
+                    className="w-full h-auto object-contain rounded-lg block"
+                  />
+                </div>
+
+                <div className="mt-3 font-cinzel text-base sm:text-lg font-bold text-[#2e261f]">
+                  {KPAY_DISPLAY_NAME}
+                </div>
               </div>
             </div>
           </section>
