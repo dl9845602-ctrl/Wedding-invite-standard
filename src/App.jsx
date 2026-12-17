@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Calendar, Clock, MapPin, ExternalLink, X } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Calendar, Clock, MapPin, ExternalLink, X, Volume2, VolumeX } from 'lucide-react';
 
 import photo1 from '../photo1.jpg';
 import photo2 from '../photo2.jpg';
@@ -9,10 +9,13 @@ import photo5 from '../photo5.jpg';
 import photo6 from '../photo6.jpg';
 import photo7 from '../photo7.jpg';
 import photo8 from '../photo8.jpg';
+import kpayQr from '../kpay.jpg';
+import weddingSong from '../wedding-song.mp3';
 
 const PHOTOS = {
   mainPhoto1: photo1,
   bgPhoto2: photo2,
+  kpayQr,
   memories8: [
     photo1,
     photo2,
@@ -23,6 +26,12 @@ const PHOTOS = {
     photo7,
     photo8,
   ],
+};
+
+// KPay Name (လိုအပ်သလို ပြောင်းလဲရေးသားနိုင်ပါသည်)
+const KPAY_INFO = {
+  label: 'KBZPay Name',
+  accountName: 'Nyein Pyae Wa & Thiri Gaday Naing',
 };
 
 const GoldDivider = () => (
@@ -38,12 +47,59 @@ export default function App() {
   // 0: before open, 1: page 1 smooth fade in/out, 2: page 2 smooth fade in/out, 3: page 3+ main content
   const [introStage, setIntroStage] = useState(0);
   const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef(null);
+
   const [timeLeft, setTimeLeft] = useState({
     days: '00',
     hours: '00',
     mins: '00',
     secs: '00',
   });
+
+  // Initialize background wedding music
+  useEffect(() => {
+    const audio = new Audio(weddingSong);
+    audio.loop = true;
+    audio.volume = 0.75;
+    audioRef.current = audio;
+
+    return () => {
+      audio.pause();
+      audio.src = '';
+    };
+  }, []);
+
+  // Open scroll & immediately play wedding-song.mp3
+  const handleOpenScroll = () => {
+    setIsOpened(true);
+    if (audioRef.current) {
+      audioRef.current
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+        })
+        .catch((err) => {
+          console.error('Audio playback failed:', err);
+        });
+    }
+  };
+
+  // Toggle music play/pause
+  const toggleMusic = (e) => {
+    e.stopPropagation();
+    if (!audioRef.current) return;
+
+    if (isPlaying) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      audioRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch((err) => console.error('Audio playback failed:', err));
+    }
+  };
 
   // Smooth sequence for Page 1 (4.2s) & Page 2 (4.2s) after opening scroll
   useEffect(() => {
@@ -98,9 +154,26 @@ export default function App() {
 
   return (
     <div className="w-full max-w-[1140px] mx-auto bg-[#fffdf9] min-h-screen relative overflow-x-hidden shadow-sm">
+      {/* FLOATING MUSIC CONTROL BUTTON */}
+      {isOpened && (
+        <button
+          type="button"
+          onClick={toggleMusic}
+          aria-label={isPlaying ? 'Mute music' : 'Play music'}
+          title={isPlaying ? 'Pause Music' : 'Play Music'}
+          className="fixed top-4 right-4 z-50 w-10 h-10 rounded-full bg-[#fffdf9]/90 border border-[#c59b27]/70 text-[#8e680e] flex items-center justify-center shadow-[0_6px_18px_rgba(156,118,21,0.2)] hover:scale-105 transition-transform cursor-pointer"
+        >
+          {isPlaying ? (
+            <Volume2 className="w-4 h-4" />
+          ) : (
+            <VolumeX className="w-4 h-4" />
+          )}
+        </button>
+      )}
+
       {/* 1. SCROLL COVER PAGE */}
       <div
-        onClick={() => setIsOpened(true)}
+        onClick={handleOpenScroll}
         className={`fixed inset-0 w-screen h-screen z-50 flex flex-col justify-center items-center p-6 text-center border-8 border-double border-[#c59b27]/35 transition-all duration-700 cursor-pointer ${
           isOpened
             ? 'opacity-0 pointer-events-none scale-105'
@@ -469,7 +542,7 @@ export default function App() {
             </div>
           </section>
 
-          {/* PAGE 7: VENUE LOCATION GOOGLE MAP */}
+          {/* PAGE 7: VENUE LOCATION GOOGLE MAP + SENT YOUR LOVE TO THE COUPLE */}
           <section className="bg-[#fffdf9] px-5 py-16 text-center">
             <div className="max-w-[900px] mx-auto">
               <div className="font-cinzel text-xs sm:text-sm tracking-[4px] text-[#8e680e] font-semibold uppercase">
@@ -500,6 +573,34 @@ export default function App() {
                   <span>Open Google Map (မြကေကေ၊ ပခုက္ကူ)</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
+              </div>
+
+              {/* SENT YOUR LOVE TO THE COUPLE (KPAY QR CODE & NAME) */}
+              <div className="w-full max-w-[460px] mx-auto mt-14 bg-white border-[1.5px] border-[#c59b27]/50 rounded-2xl px-6 py-9 shadow-[0_10px_26px_rgba(156,118,21,0.1)]">
+                <div className="font-cinzel text-lg sm:text-2xl font-bold tracking-[3px] text-[#8e680e] uppercase">
+                  SENT YOUR LOVE TO THE COUPLE
+                </div>
+                <GoldDivider />
+
+                <div
+                  onClick={() => setSelectedPhoto(PHOTOS.kpayQr)}
+                  className="w-[210px] sm:w-[235px] mx-auto my-4 p-2.5 bg-[#fffdf9] border border-[#c59b27]/45 rounded-xl shadow-sm cursor-pointer hover:scale-[1.02] transition-transform"
+                >
+                  <img
+                    src={PHOTOS.kpayQr}
+                    alt="KBZPay QR Code"
+                    className="w-full h-auto object-contain rounded-lg block"
+                  />
+                </div>
+
+                <div className="mt-3">
+                  <div className="font-cinzel text-xs tracking-[2.5px] text-[#8e680e] font-semibold uppercase">
+                    {KPAY_INFO.label}
+                  </div>
+                  <div className="font-cinzel text-base sm:text-lg font-bold text-[#2e261f] mt-1">
+                    {KPAY_INFO.accountName}
+                  </div>
+                </div>
               </div>
             </div>
           </section>
