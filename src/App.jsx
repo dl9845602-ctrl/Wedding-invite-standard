@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Calendar, Clock, MapPin, ExternalLink, X, Volume2, VolumeX } from 'lucide-react';
+import { Calendar, Clock, MapPin, ExternalLink, X, Volume2, VolumeX, Music } from 'lucide-react';
 
 import photo1 from '../photo1.jpg';
 import photo2 from '../photo2.jpg';
@@ -83,7 +83,7 @@ export default function App() {
 
   // Toggle music play/pause
   const toggleMusic = (e) => {
-    e.stopPropagation();
+    if (e) e.stopPropagation();
     if (!audioRef.current) return;
 
     if (isPlaying) {
@@ -576,6 +576,25 @@ export default function App() {
           {/* PAGE 8: OUR MEMORIES (8 PRE-WEDDING PHOTOS) + SENT YOUR LOVE TO THE COUPLE AT BOTTOM */}
           <section className="bg-[#fbf5e8] px-4 sm:px-7 pt-14 pb-20 border-t border-[#f3e4bc] text-center">
             <div className="max-w-[900px] mx-auto">
+              {/* PREMIUM MUSIC TOGGLE BUTTON ABOVE "OUR MEMORIES" */}
+              <div className="mb-6 flex justify-center">
+                <button
+                  type="button"
+                  onClick={toggleMusic}
+                  style={{
+                    background: 'linear-gradient(135deg, #fffdf9 0%, #f7e7c0 100%)',
+                  }}
+                  className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-[#c59b27]/75 text-[#7c5809] shadow-[0_8px_22px_rgba(156,118,21,0.16)] hover:shadow-[0_10px_26px_rgba(156,118,21,0.26)] hover:scale-[1.02] active:scale-[0.99] transition-all duration-300 cursor-pointer"
+                >
+                  <span className="w-7 h-7 rounded-full bg-[#c59b27]/15 border border-[#c59b27]/40 flex items-center justify-center">
+                    <Music className={`w-3.5 h-3.5 text-[#8e680e] ${isPlaying ? 'animate-pulse' : ''}`} />
+                  </span>
+                  <span className="font-cinzel text-xs sm:text-sm font-semibold tracking-[2px] uppercase">
+                    {isPlaying ? 'Tap to turn off music' : 'Tap to turn on music'}
+                  </span>
+                </button>
+              </div>
+
               <h2 className="font-cinzel text-2xl sm:text-4xl font-bold tracking-[3px] text-[#8e680e]">
                 OUR MEMORIES
               </h2>
